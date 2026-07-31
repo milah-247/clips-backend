@@ -330,3 +330,43 @@ pub fn is_verified_clip(env: &Env, clip_hash: &BytesN<32>) -> bool {
         .get(&(Symbol::new(env, "vclip"), clip_hash.clone()))
         .unwrap_or(false)
 }
+
+// ── Issue #687: Timelock for platform fee withdrawals ───────────────────────
+
+const FEE_TIMELOCK_KEY: &str = "fee_timelock_ts";
+const FEE_LAST_WITHDRAWN_KEY: &str = "fee_last_withdrawn";
+
+/// Store the timestamp (ledger timestamp) when a fee withdrawal was initiated.
+pub fn set_fee_withdrawal_initiated_at(env: &Env, timestamp: u64) {
+    env.storage()
+        .instance()
+        .set(&Symbol::new(env, FEE_TIMELOCK_KEY), &timestamp);
+}
+
+/// Retrieve the initiation timestamp, if any.
+pub fn get_fee_withdrawal_initiated_at(env: &Env) -> Option<u64> {
+    env.storage()
+        .instance()
+        .get(&Symbol::new(env, FEE_TIMELOCK_KEY))
+}
+
+/// Clear the pending withdrawal initiation (called after successful execution).
+pub fn clear_fee_withdrawal_initiated_at(env: &Env) {
+    env.storage()
+        .instance()
+        .remove(&Symbol::new(env, FEE_TIMELOCK_KEY));
+}
+
+/// Record the timestamp of the last successfully executed fee withdrawal.
+pub fn set_fee_last_withdrawn_at(env: &Env, timestamp: u64) {
+    env.storage()
+        .instance()
+        .set(&Symbol::new(env, FEE_LAST_WITHDRAWN_KEY), &timestamp);
+}
+
+/// Retrieve the last successful withdrawal timestamp, if any.
+pub fn get_fee_last_withdrawn_at(env: &Env) -> Option<u64> {
+    env.storage()
+        .instance()
+        .get(&Symbol::new(env, FEE_LAST_WITHDRAWN_KEY))
+}

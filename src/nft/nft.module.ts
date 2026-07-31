@@ -8,6 +8,8 @@ import { NftMetadataService } from './nft-metadata.service';
 import { RoyaltyQueryService } from './royalty-query.service';
 import { PlatformRevenueService } from './platform-revenue.service';
 import { PlatformRevenueController } from './platform-revenue.controller';
+import { PlatformFeeTimelockService } from './platform-fee-timelock.service';
+import { PlatformFeeTimelockController } from './platform-fee-timelock.controller';
 import { BatchRoyaltyService } from './batch-royalty.service';
 import { BatchRoyaltyController } from './batch-royalty.controller';
 import { NftMintService } from '../clips/nft-mint.service';
@@ -18,6 +20,7 @@ import { AdminContractService } from './admin-contract.service';
 import { PrismaModule } from '../prisma/prisma.module';
 import { StellarModule } from '../stellar/stellar.module';
 import { CircuitBreakerModule } from '../common/circuit-breaker/circuit-breaker.module';
+import { RedisModule } from '../redis/redis.module';
 import { GasMetricsService } from './gas-metrics.service';
 
 @Module({
@@ -37,6 +40,7 @@ import { GasMetricsService } from './gas-metrics.service';
     NftMetadataService,
     RoyaltyQueryService,
     PlatformRevenueService,
+    PlatformFeeTimelockService,
     BatchRoyaltyService,
     NftMintGuard,
     RoyaltyConfigurationService,
@@ -46,6 +50,7 @@ import { GasMetricsService } from './gas-metrics.service';
   controllers: [
     NftController,
     PlatformRevenueController,
+    PlatformFeeTimelockController,
     BatchRoyaltyController,
   ],
   exports: [
@@ -55,6 +60,7 @@ import { GasMetricsService } from './gas-metrics.service';
     NftMetadataService,
     RoyaltyQueryService,
     PlatformRevenueService,
+    PlatformFeeTimelockService,
     BatchRoyaltyService,
     IpfsUploadModule,
     NftOwnershipModule,
